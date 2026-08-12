@@ -1,0 +1,23 @@
+services:
+  collector:
+    build:
+      context: .
+      args:
+        DNSPROXY_VERSION: v0.81.4
+        SELENIUM_VERSION: 4.46.0
+    network_mode: host
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    shm_size: 2gb
+    environment:
+      DOQ_MULTITAB_ALLOW_LIVE: "${DOQ_MULTITAB_ALLOW_LIVE:-NO}"
+    volumes:
+      - ./config:/workspace/config:ro
+      - ./captures:/workspace/output
+    command:
+      - python
+      - -m
+      - collector.collect
+      - --config
+      - /workspace/config/collector.example.json

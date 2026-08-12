@@ -1,0 +1,17 @@
+{
+  "dry_run": true,
+  "targets_file": "/workspace/config/targets.example.txt",
+  "output_directory": "/workspace/output",
+  "tab_count": 2,
+  "capture_seconds": 65,
+  "opening_strategy": "fixed",
+  "fixed_delay_seconds": 1.0,
+  "dynamic_delay_min_seconds": 0.5,
+  "dynamic_delay_max_seconds": 2.5,
+  "random_seed": 42,
+  "doq_upstream": "quic://94.140.14.14:853",
+  "capture_filter": "udp port 853 or udp port 443 or tcp port 443",
+  "timestamp_field": "frame.time_relative",
+  "keep_temporary_capture": false,
+  "max_targets": 5
+}

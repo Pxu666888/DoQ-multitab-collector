@@ -1,0 +1,3 @@
+# Reserved non-routable examples. Replace only after authorization review.
+site_0001 https://example.invalid/
+site_0002 https://example.test/
